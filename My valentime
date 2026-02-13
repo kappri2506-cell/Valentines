@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Poppins', sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(180deg,#ff9eb5,#ffc2d1);
+  color:white;
+  text-align:center;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:16px;
+  animation: float linear infinite;
+  opacity:.7;
+}
+@keyframes float{
+  to{ transform: translateY(-110vh); }
+}
+
+.container{
+  width:90%;
+  max-width:350px;
+  z-index:2;
+}
+
+h1{
+  font-size:24px;
+  font-weight:900;
+  margin-bottom:20px;
+}
+
+/* fixed button row */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:10px;
+  min-height:60px;
+}
+
+button{
+  padding:12px 18px;
+  font-size:16px;
+  font-weight:700;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  transition:.2s;
+}
+
+#yes{
+  background:white;
+  color:#ff4d6d;
+}
+
+#yes:active{ transform:scale(.95); }
+
+#no{
+  background:#ff4d6d;
+  color:white;
+  position:relative;
+}
+
+#tease{
+  margin-top:15px;
+  font-size:14px;
+  font-weight:600;
+  min-height:20px;
+}
+
+/* celebration */
+#celebration{
+  position:absolute;
+  inset:0;
+  display:none;
+  background:linear-gradient(180deg,#ff758f,#ffb3c6);
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+}
+
+#celebration h2{
+  font-size:24px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.confetti{
+  position:absolute;
+  font-size:18px;
+  animation: fall 3s linear forwards;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>ANUSHKA, WILL YOU BE MY VALENTINE? 💖</h1>
+
+  <div class="buttons">
+    <button id="yes">YES 💘</button>
+    <button id="no">NO 🙈</button>
+  </div>
+
+  <div id="tease"></div>
+</div>
+
+<div id="celebration">
+  <h2>I KNEW YOU LOVE ME 💞</h2>
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="200">
+</div>
+
+<script>
+// floating hearts
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*3)+"s";
+  document.body.appendChild(h);
+}
+
+// cute NO movement (small hops, not chaos)
+const no=document.getElementById("no");
+const tease=document.getElementById("tease");
+
+const lines=[
+  "hehe not this 🙈",
+  "try YES 💖",
+  "that one is shy 🥺",
+  "my heart says YES 💘"
+];
+
+function moveNo(){
+  no.style.transform=`translate(${(Math.random()*40-20)}px, ${(Math.random()*20-10)}px)`;
+  tease.innerText=lines[Math.floor(Math.random()*lines.length)];
+}
+
+no.addEventListener("mouseenter", moveNo);
+no.addEventListener("touchstart", moveNo);
+
+// yes
+document.getElementById("yes").onclick=function(){
+  document.getElementById("celebration").style.display="flex";
+
+  for(let i=0;i<25;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerHTML=["💖","✨","🌸","💗"][Math.floor(Math.random()*4)];
+    c.style.left=Math.random()*100+"vw";
+    document.getElementById("celebration").appendChild(c);
+  }
+};
+</script>
+
+</body>
+</html>
